@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="products" android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_products">
+        <intent android:action="android.intent.action.VIEW"
+            android:data="https://alwahdah-tr.com/index.php"
+            android:targetPackage="com.alwahdah.store"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="auctions" android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_auctions">
+        <intent android:action="android.intent.action.VIEW"
+            android:data="https://alwahdah-tr.com/auctions.php"
+            android:targetPackage="com.alwahdah.store"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="cart" android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_cart">
+        <intent android:action="android.intent.action.VIEW"
+            android:data="https://alwahdah-tr.com/cart.php"
+            android:targetPackage="com.alwahdah.store"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="account" android:enabled="true"
+        android:shortcutShortLabel="@string/shortcut_account">
+        <intent android:action="android.intent.action.VIEW"
+            android:data="https://alwahdah-tr.com/account.php"
+            android:targetPackage="com.alwahdah.store"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" />
+    </shortcut>
+</shortcuts>

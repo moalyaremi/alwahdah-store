@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">متجر الوحدة</string>
+    <string name="asset_statements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://alwahdah-tr.com\" } },{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://www.alwahdah-tr.com\" } }]</string>
+    <string name="shortcut_products">المنتجات</string>
+    <string name="shortcut_auctions">المزادات</string>
+    <string name="shortcut_cart">سلّتي</string>
+    <string name="shortcut_account">طلباتي</string>
+</resources>

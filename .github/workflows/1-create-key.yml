@@ -1,0 +1,82 @@
+name: ١ - إنشاء مفتاح التوقيع (مرة واحدة فقط)
+
+# ⚠️ شغّل هذا مرة واحدة في حياة التطبيق.
+# المفتاح الناتج هو هويتك لدى جوجل — لا يمكن استبداله لاحقاً.
+
+on:
+  workflow_dispatch:
+    inputs:
+      key_password:
+        description: 'كلمة مرور المفتاح (احفظها — 8 أحرف فأكثر)'
+        required: true
+      alias:
+        description: 'اسم المفتاح (اتركه كما هو)'
+        required: true
+        default: 'alwahdah'
+      owner_name:
+        description: 'اسمك الكامل'
+        required: true
+        default: 'Mohammed Alyarimi'
+      org:
+        description: 'اسم الجهة'
+        required: true
+        default: 'Alwahdah Software'
+      country:
+        description: 'رمز الدولة (حرفان)'
+        required: true
+        default: 'YE'
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: تهيئة Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: إنشاء المفتاح
+        env:
+          KP: ${{ github.event.inputs.key_password }}
+          AL: ${{ github.event.inputs.alias }}
+        run: |
+          keytool -genkeypair -v \
+            -keystore release.jks \
+            -alias "$AL" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$KP" -keypass "$KP" \
+            -dname "CN=${{ github.event.inputs.owner_name }}, O=${{ github.event.inputs.org }}, C=${{ github.event.inputs.country }}"
+
+      - name: تحويله إلى نص
+        env:
+          KP: ${{ github.event.inputs.key_password }}
+        run: |
+          base64 -w0 release.jks > KEYSTORE_BASE64.txt
+          {
+            echo "════════════════════════════════════════════════"
+            echo "  ✅ تم إنشاء المفتاح"
+            echo "════════════════════════════════════════════════"
+            echo ""
+            echo "نزّل الملف المرفق أسفل الصفحة باسم:"
+            echo "   مفتاح-التوقيع"
+            echo ""
+            echo "بداخله ملفان:"
+            echo "  • release.jks          ← احفظه عندك للأبد"
+            echo "  • KEYSTORE_BASE64.txt  ← انسخ محتواه للسر"
+            echo ""
+            echo "بصمة SHA-256 (ستحتاجها لاحقاً):"
+          } >> $GITHUB_STEP_SUMMARY
+          keytool -list -v -keystore release.jks \
+            -alias "${{ github.event.inputs.alias }}" \
+            -storepass "$KP" 2>/dev/null \
+            | grep "SHA256:" | head -1 >> $GITHUB_STEP_SUMMARY
+
+      - name: رفع الملفات
+        uses: actions/upload-artifact@v4
+        with:
+          name: مفتاح-التوقيع
+          path: |
+            release.jks
+            KEYSTORE_BASE64.txt
+          retention-days: 7
